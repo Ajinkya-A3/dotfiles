@@ -14,6 +14,7 @@ return {
     require("nvim-treesitter").install({
       "bash", "python", "terraform", "hcl", "yaml", "dockerfile",
       "json", "lua", "vim", "vimdoc", "markdown", "markdown_inline",
+      "html", "latex" ,
     })
 
     -- Custom compound filetypes reuse existing parsers

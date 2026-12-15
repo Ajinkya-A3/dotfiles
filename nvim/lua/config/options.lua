@@ -36,3 +36,4 @@ opt.splitbelow = true
 opt.updatetime = 250
 opt.undofile = true            -- undo history survives closing the file
 opt.swapfile = false
+opt.autoread = true            -- reload files changed outside Neovim (used by autosave's checktime)
