@@ -115,10 +115,22 @@ return {
       vim.notify(target.id .. ': ' .. (target.display_name or term_title(target)))
     end
 
+    -- Kill the terminal you are in (stops whatever runs in it and removes it from the list)
+    local function kill_terminal()
+      local id = vim.b.toggle_number
+      if not id then return vim.notify('Not in a terminal') end
+      local t = require('toggleterm.terminal').get(id)
+      if not t then return end
+      local title = t.display_name or term_title(t)
+      t:shutdown()
+      vim.notify('Killed ' .. id .. ': ' .. title)
+    end
+
     -- All work both outside and inside a terminal
     vim.keymap.set({ 'n', 't' }, '<A-n>', new_terminal, { desc = 'New terminal' })
     vim.keymap.set({ 'n', 't' }, '<A-l>', pick_terminal, { desc = 'List terminals' })
     vim.keymap.set({ 'n', 't' }, '<A-j>', function() cycle_terminal(1) end, { desc = 'Next terminal' })
     vim.keymap.set({ 'n', 't' }, '<A-k>', function() cycle_terminal(-1) end, { desc = 'Previous terminal' })
+    vim.keymap.set({ 'n', 't' }, '<A-c>', kill_terminal, { desc = 'Kill current terminal' })
   end,
 }

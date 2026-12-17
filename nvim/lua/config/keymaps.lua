@@ -10,6 +10,9 @@ map("n", "<leader>q", "<cmd>q<CR>", { desc = "Quit" })
 -- Clear search highlight
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear highlight" })
 
+-- Alt+i → back to normal mode (insert and visual only, not in terminals)
+map({ "i", "v" }, "<A-i>", "<Esc>", { desc = "Exit to normal mode" })
+
 -- Window navigation
 map("n", "<C-h>", "<C-w>h", { desc = "Window left" })
 map("n", "<C-j>", "<C-w>j", { desc = "Window down" })
