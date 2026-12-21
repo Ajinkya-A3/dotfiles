@@ -22,6 +22,16 @@ return {
         for _, lhs in ipairs({ "<C-w>v", "<C-w><C-v>", "<C-w>s", "<C-w><C-s>", "<C-w>n", "<C-w><C-n>" }) do
           vim.keymap.set("n", lhs, blocked, { buffer = bufnr, nowait = true, desc = "nvim-tree: no splits here" })
         end
+
+        -- nvim-tree bug: W (collapse all) also marks the hidden root as closed, and
+        -- from then on refresh (R), I/H filter toggles and the file watcher stop
+        -- re-reading any folder you expand, so new or unhidden files never appear.
+        -- Collapse, then mark the root open again.
+        vim.keymap.set("n", "W", function()
+          api.tree.collapse_all()
+          local explorer = require("nvim-tree.core").get_explorer()
+          if explorer then explorer.open = true end
+        end, { buffer = bufnr, nowait = true, desc = "nvim-tree: Collapse All" })
       end,
 
       actions = {
