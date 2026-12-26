@@ -7,6 +7,17 @@ return {
   dependencies = {
     { "mason-org/mason.nvim", opts = {} },
     "neovim/nvim-lspconfig",
+    -- Installs the formatters conform.nvim uses (lua/plugins/formatting.lua),
+    -- so a new machine gets them automatically. Language servers are listed
+    -- further down; this list is only for non-LSP tools.
+    -- lazy = false: it checks for missing tools on VimEnter (startup), so it must
+    -- load before that, not later when the first file opens (e.g. plain `nvim`).
+    {
+      "WhoIsSethDaniel/mason-tool-installer.nvim",
+      lazy = false,
+      dependencies = { "mason-org/mason.nvim" }, -- mason must be set up first
+      opts = { ensure_installed = { "stylua", "shfmt", "prettier" } },
+    },
   },
   event = { "BufReadPre", "BufNewFile" },
   opts = {

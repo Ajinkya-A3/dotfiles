@@ -12,4 +12,4 @@ return {
     { "<leader>bp", "<cmd>BufferPick<CR>",                desc = "Pick buffer" },
     { "<leader>bo", "<cmd>BufferCloseAllButCurrent<CR>",  desc = "Close others" },
   },
-}
+}}
